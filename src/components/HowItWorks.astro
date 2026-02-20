@@ -1,0 +1,86 @@
+---
+const steps = [
+  {
+    step: "STEP 01",
+    title: "Schedule your pickup",
+    description:
+      "Book a laundry pickup online or by phone at the time that works best for you.",
+  },
+  {
+    step: "STEP 02",
+    title: "We clean with care",
+    description:
+      "Your clothes are washed with premium detergents and handled by experienced staff.",
+  },
+  {
+    step: "STEP 03",
+    title: "Fresh, folded delivery",
+    description:
+      "Perfectly cleaned and folded laundry is delivered right to your doorstep.",
+  },
+];
+---
+
+<section class="bg-white py-16 md:py-24">
+  <div
+    class="mx-auto flex max-w-7xl flex-col gap-10 px-6 md:flex-row md:items-center md:justify-between"
+  >
+    <!-- Left text -->
+    <div class="max-w-xl">
+      <span
+        class="inline-flex phudu-600 items-center rounded-lg bg-yellow-400/80 px-4 py-2 text-md -rotate-5 font-semibold uppercase tracking-wide text-green-950"
+      >
+        How it works
+      </span>
+
+      <h2
+        class="mt-4 phudu-600 text-3xl font-semibold leading-tight text-laund-text md:text-6xl"
+      >
+        Laundry made
+        <br />
+        simple in 3 easy
+        <br />
+        steps
+      </h2>
+
+      <p
+        class="mt-4 text-sm font-semibold poppins-medium text-slate-600 md:text-base"
+      >
+        We streamline each part of the laundry process so you can focus on your
+        day. Here is how your order moves from pickup to delivery.
+      </p>
+    </div>
+
+    <!-- Right image -->
+    <div
+      class="w-full max-w-2xl overflow-hidden rounded-3xl bg-slate-200 shadow-2xl"
+    >
+      <img
+        src="/howitworks.avif"
+        alt="Laundry interior"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+
+  <!-- Steps row -->
+  <div class="mx-auto mt-10 grid max-w-6xl gap-6 px-6 md:mt-14 md:grid-cols-3">
+    {
+      steps.map((item) => (
+        <article class="rounded-3xl border border-slate-300 bg-[#ffffff] p-6  transition hover:-translate-y-1 hover:shadow-md phudu-600">
+          <div class="inline-flex rounded-lg bg-yellow-400 px-4 py-2 text-2xl font-semibold text-green-900">
+            {item.step}
+          </div>
+
+          <h3 class="mt-4 text-base font-semibold text-laund-text md:text-lg ">
+            {item.title}
+          </h3>
+
+          <p class="mt-3 text-sm text-slate-600 poppins-medium">
+            {item.description}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>

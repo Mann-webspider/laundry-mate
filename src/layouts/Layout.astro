@@ -1,0 +1,15 @@
+---
+import "../../global.css";
+const { title = "Laundrease" } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body class="bg-[#f6f8f8] text-laund-text">
+    <slot />
+  </body>
+</html>

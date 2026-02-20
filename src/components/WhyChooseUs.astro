@@ -1,0 +1,86 @@
+---
+const features = [
+  {
+    icon: "⏱️",
+    title: "Time‑saving solutions",
+    description:
+      "We streamline the laundry process so you get more time back in your day.",
+  },
+  {
+    icon: "🌱",
+    title: "Eco‑friendly cleaning",
+    description:
+      "Gentle on fabrics and the planet with thoughtfully chosen products.",
+  },
+  {
+    icon: "🏅",
+    title: "Premium quality care",
+    description:
+      "Careful sorting, settings, and inspection to keep garments looking great.",
+  },
+  {
+    icon: "✅",
+    title: "Trusted expertise",
+    description:
+      "A reliable team focused on consistent, dependable results every time.",
+  },
+];
+---
+
+<section class="bg-white py-16 md:py-24">
+  <div
+    class="mx-auto flex max-w-7xl flex-col gap-10 px-6 md:flex-row md:items-start md:justify-between"
+  >
+    <!-- Left text block -->
+    <div class="max-w-md">
+      <span
+        class="inline-flex items-center rounded-lg bg-yellow-400/90 px-4 py-2 text-md phudu-600 font-semibold uppercase -rotate-3 tracking-wide text-green-900"
+      >
+        Why choose us
+      </span>
+
+      <h2
+        class="mt-4 font-phudu text-3xl font-semibold leading-tight text-laund-text md:text-6xl phudu-600"
+      >
+        Why Laundrease
+        <br />
+        is your best
+        <br />
+        choice
+      </h2>
+
+      <p class="mt-4 text-sm text-slate-600 md:text-base poppins-medium">
+        We blend expertise, eco‑friendly methods, and a customer‑first mindset
+        to deliver standout convenience and care for every load.
+      </p>
+
+      <button
+        class="mt-6 inline-flex items-center rounded-md bg-yellow-400 px-6 py-3 text-md font-semibold text-green-900 shadow-sm hover:bg-green-900 hover:text-white phudu-600 transition duration-300"
+      >
+        CONTACT US
+      </button>
+    </div>
+
+    <!-- Right feature grid -->
+    <div class="grid flex-1 gap-4 md:grid-cols-2">
+      {
+        features.map((item) => (
+          <article class="flex flex-col items-start gap-4 rounded-3xl border border-slate-300 bg-[#ffffff] px-8 py-8 shadow-sm">
+            <div class="flex h w-full   text-xl ">
+              <span class="h-10 w-10">{item.icon}</span>
+              <h3 class="text-md font-semibold text-green-900 md:text-xl phudu-600">
+                {item.title}
+              </h3>
+            </div>
+
+            <div>
+              <p class="mt-1 text-sm text-slate-600 md:text-lg phudu-600">
+                {item.description}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

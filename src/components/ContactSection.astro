@@ -1,0 +1,158 @@
+---
+const services = [
+  "Wash & Fold Laundry",
+  "Dry Cleaning",
+  "Bedding & Linen",
+  "Commercial Laundry",
+];
+---
+
+<section class="bg-white py-16 md:py-24 phudu-500">
+  <div class="mx-auto max-w-6xl px-6">
+    <!-- Heading -->
+    <div class="mb-10">
+      <span
+        class="inline-flex items-center rounded-md bg-yellow-400 px-4 py-2 text-md font-semibold uppercase -rotate-3 tracking-wide text-green-950 phudu-600"
+      >
+        Get in touch
+      </span>
+
+      <h2
+        class="mt-4 font-phudu phudu-900 text-3xl font-semibold leading-tight text-green-950 md:text-6xl"
+      >
+        Contact us
+      </h2>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)]">
+      <!-- Left contact cards -->
+      <div class="space-y-4">
+        <div class="rounded-2xl bg-[#f3f6f4] px-6 py-5">
+          <div class="mb-2 text-2xl">✉️</div>
+          <p
+            class="text-xs font-semibold uppercase tracking-wide text-slate-500"
+          >
+            Email address
+          </p>
+          <p class="mt-1 text-sm font-semibold text-laund-text">
+            hello@laundrease.com
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#f3f6f4] px-6 py-5">
+          <div class="mb-2 text-2xl">📞</div>
+          <p
+            class="text-xs font-semibold uppercase tracking-wide text-slate-500"
+          >
+            Phone number
+          </p>
+          <p class="mt-1 text-sm font-semibold text-laund-text">
+            +1‑307‑285‑7290
+          </p>
+        </div>
+      </div>
+
+      <!-- Right form -->
+      <div class="rounded-3xl bg-[#f3f6f4] px-6 py-6 md:px-8 md:py-7">
+        <form class="space-y-4">
+          <!-- Name row -->
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-700">
+                First name*
+              </label>
+              <input
+                type="text"
+                placeholder="First name"
+                class="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 outline-none focus:border-laund-teal"
+              />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-700">
+                Last name*
+              </label>
+              <input
+                type="text"
+                placeholder="Last name"
+                class="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 outline-none focus:border-laund-teal"
+              />
+            </div>
+          </div>
+
+          <!-- Email / phone -->
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-700">
+                Email address*
+              </label>
+              <input
+                type="email"
+                placeholder="Enter your mail"
+                class="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 outline-none focus:border-laund-teal"
+              />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-700">
+                Phone number
+              </label>
+              <input
+                type="tel"
+                placeholder="Phone number"
+                class="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 outline-none focus:border-laund-teal"
+              />
+            </div>
+          </div>
+
+          <!-- Service select -->
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700">
+              Service*
+            </label>
+            <div class="relative">
+              <select
+                class="h-11 w-full appearance-none rounded-lg border border-slate-300 bg-white px-3 pr-9 text-sm text-slate-800 outline-none focus:border-laund-teal"
+              >
+                <option value="">Select…</option>
+                {services.map((s) => <option value={s}>{s}</option>)}
+              </select>
+              <span
+                class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500"
+              >
+                ▾
+              </span>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700">
+              Message*
+            </label>
+            <textarea
+              rows={4}
+              placeholder="Message (optional)"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-laund-teal"
+            ></textarea>
+          </div>
+
+          <!-- Checkbox -->
+          <label class="flex items-start gap-2 text-xs text-slate-700">
+            <input
+              type="checkbox"
+              class="mt-0.5 h-4 w-4 rounded border-slate-400 text-laund-teal focus:ring-laund-teal"
+            />
+            <span>I have read and accepted the Privacy Policy.</span>
+          </label>
+
+          <!-- Button -->
+          <button
+            type="submit"
+            class="mt-2 inline-flex items-center rounded-md bg-yellow-400 px-6 py-3 text-md font-semibold text-green-950 shadow-sm hover:bg-green-950 hover:text-white transition-duration-600 phudu-600 transition"
+          >
+            SEND YOUR MESSAGE
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

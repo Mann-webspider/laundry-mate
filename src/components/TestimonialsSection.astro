@@ -1,0 +1,170 @@
+---
+const testimonials = [
+  {
+    id: 1,
+    name: "Jacob Jones",
+    role: "Founder, Assista.us",
+    text: "It includes practical features like online booking and service requests, helping you streamline appointments and orders so customers stay happy while you save time.",
+    avatar: "/avatar-1.jpg",
+  },
+  {
+    id: 2,
+    name: "Guy Hawkins",
+    role: "Founder, Assista.us",
+    text: "The site is easy to adapt to your brand. You can adjust sections, colors, and fonts without much technical work, making it fit different kinds of laundry businesses.",
+    avatar: "/avatar-2.jpg",
+  },
+  {
+    id: 3,
+    name: "Courtney Henry",
+    role: "Operations Lead, FreshFold",
+    text: "Our customers love the simple booking flow and clear service info. It has made our laundry service feel more premium and professional from day one.",
+    avatar: "/avatar-3.jpg",
+  },
+  {
+    id: 4,
+    name: "Courtney Henry",
+    role: "Operations Lead, FreshFold",
+    text: "Our customers love the simple booking flow and clear service info. It has made our laundry service feel more premium and professional from day one.",
+    avatar: "/avatar-4.jpg",
+  },
+  {
+    id: 5,
+    name: "Courtney Henry",
+    role: "Operations Lead, FreshFold",
+    text: "Our customers love the simple booking flow and clear service info. It has made our laundry service feel more premium and professional from day one.",
+    avatar: "/avatar-3.jpg",
+  },
+  {
+    id: 6,
+    name: "Courtney Henry",
+    role: "Operations Lead, FreshFold",
+    text: "Our customers love the simple booking flow and clear service info. It has made our laundry service feel more premium and professional from day one.",
+    avatar: "/avatar-4.jpg",
+  },
+];
+---
+
+<section class="bg-white py-16 md:py-24">
+  <div class="mx-auto max-w-7xl px-6">
+    <div
+      class="rounded-[40px] bg-green-950 px-6 py-10 text-white md:px-10 md:py-14 lg:px-16"
+    >
+      <!-- Top row -->
+      <div class="flex items-start justify-between gap-6">
+        <div>
+          <span
+            class="inline-flex items-center rounded-lg bg-yellow-400 px-4 py-2 text-md font-semibold uppercase -rotate-3 tracking-wide text-green-950 phudu-600"
+          >
+            Testimonials
+          </span>
+
+          <h2
+            class="mt-4 font-phudu text-3xl font-semibold leading-tight md:text-4xl phudu-600"
+          >
+            Trusted by thousands,
+            <br />
+            loved by many
+          </h2>
+        </div>
+
+        <!-- Arrows (hidden on very small if you want, here kept on md+) -->
+        <div class=" items-center gap-3 md:flex">
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-yellow-400 text-green-950 shadow hover:bg-[#f6c800]"
+            data-testimonials-prev
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-yellow-400 text-green-950 shadow hover:bg-[#f6c800]"
+            data-testimonials-next
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div
+        class="mt-8 md:mt-10 flex gap-6 md:overflow-x-hidden overflow-x-scroll pb-2 scrollbar-none"
+        data-testimonials-list
+      >
+        {
+          testimonials.map((t) => (
+            <article
+              class="flex h-full min-w-[16rem] sm:min-w-[18rem] md:min-w-[20rem] max-w-[26rem] flex-col gap-4 px-2 md:px-4"
+              data-testimonial
+            >
+              <div class="text-yellow-400">{"★★★★★"}</div>
+
+              <p class="text-sm leading-relaxed text-slate-100/90 poppins-medium">
+                {t.text}
+              </p>
+
+              <div class="mt-2 flex items-center gap-3">
+                <img
+                  src={t.avatar}
+                  alt={t.name}
+                  class="h-10 w-10 rounded-full object-cover"
+                />
+                <div>
+                  <div class="text-sm font-semibold">{t.name}</div>
+                  <div class="text-xs text-slate-200/80">{t.role}</div>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    window.addEventListener("DOMContentLoaded", () => {
+      const list = document.querySelector("[data-testimonials-list]");
+      const cards = Array.from(document.querySelectorAll("[data-testimonial]"));
+      const prevBtn = document.querySelector("[data-testimonials-prev]");
+      const nextBtn = document.querySelector("[data-testimonials-next]");
+
+      if (!list || !cards.length) return;
+
+      let active = 0;
+
+      function scrollToActive() {
+        const card = cards[active];
+        if (!card) return;
+
+        const offsetLeft = card.offsetLeft;
+        list.scrollTo({
+          left: offsetLeft - list.offsetWidth / 2 + card.offsetWidth / 2,
+          behavior: "smooth",
+        });
+      }
+
+      function updateActive() {
+        cards.forEach((card, index) => {
+          card.classList.toggle(
+            "opacity-100",
+            cards.length > 1 && index !== active,
+          );
+        });
+        scrollToActive();
+      }
+
+      prevBtn?.addEventListener("click", () => {
+        active = (active - 1 + cards.length) % cards.length;
+        updateActive();
+      });
+
+      nextBtn?.addEventListener("click", () => {
+        active = (active + 1) % cards.length;
+        updateActive();
+      });
+
+      updateActive();
+    });
+  </script>
+</section>

@@ -1,0 +1,128 @@
+---
+const faqs = [
+  {
+    question: "What laundry cleaning services do you provide?",
+    answer:
+      "We offer washing, drying, folding, ironing, stain removal, and dry cleaning, along with special care for delicate fabrics.",
+  },
+  {
+    question: "Do you offer same‑day laundry service?",
+    answer:
+      "Yes, same‑day service is available in selected areas for orders placed before our daily cut‑off time.",
+  },
+  {
+    question: "What types of fabrics can you handle?",
+    answer:
+      "We handle most everyday fabrics including cotton, linen, synthetics, and many delicate blends. For specialty items, our team provides extra guidance.",
+  },
+  {
+    question: "Do you provide pickup and delivery services?",
+    answer:
+      "Pickup and delivery are available for most service areas. You can schedule convenient time slots directly from our booking options.",
+  },
+  {
+    question: "Are your cleaning products eco‑friendly?",
+    answer:
+      "We prioritize detergents and processes that are gentle on skin and fabrics while reducing environmental impact.",
+  },
+];
+---
+
+<section class="bg-white py-16 md:py-24 phudu-500">
+  <div class="mx-auto max-w-3xl px-6 text-center">
+    <span
+      class="inline-flex items-center rounded-md phudu-600 bg-yellow-400 px-4 py-2 text-lg font-semibold uppercase -rotate-3 tracking-wide text-green-950"
+    >
+      FAQ's
+    </span>
+
+    <h2
+      class="mt-4 font-phudu text-3xl font-semibold leading-tight text-laund-text md:text-6xl"
+    >
+      Quick answers for
+      <br />
+      peace of mind
+    </h2>
+
+    <p class="mt-4 text-sm text-slate-600 md:text-base poppins-medium">
+      Have questions? Here are some of the most common things people ask about
+      our laundry services.
+    </p>
+  </div>
+
+  <div class="mx-auto mt-10 max-w-3xl px-6">
+    <div
+      class="divide-y divide-slate-200 border-t border-b border-slate-200"
+      data-faq-list
+    >
+      {
+        faqs.map((item, index) => (
+          <div
+            class="faq-item cursor-pointer py-4"
+            data-faq-item
+            data-faq-index={index}
+          >
+            <button
+              type="button"
+              class="flex w-full items-center justify-between gap-4 text-left"
+              data-faq-trigger
+            >
+              <span class="text-lg font-semibold text-laund-text md:text-2xl phudu-800">
+                {item.question}
+              </span>
+              <span
+                class="flex h-7 w-7 items-center justify-center rounded-full text-2xl text-laund-text poppins-medium transition transition-transform duration-300"
+                data-faq-icon
+              >
+                {index === 0 ? "×" : "+"}
+              </span>
+            </button>
+
+            <div
+              class={`overflow-hidden transition-[max-height] duration-300 ${
+                index === 0 ? "max-h-40" : "max-h-0"
+              }`}
+              data-faq-body
+            >
+              <p class="pt-2 text-md text-slate-600 md:text-base poppins-medium">
+                {item.answer}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <script type="module">
+    const items = document.querySelectorAll("[data-faq-item]");
+
+    items.forEach((item) => {
+      const trigger = item.querySelector("[data-faq-trigger]");
+      const body = item.querySelector("[data-faq-body]");
+      const icon = item.querySelector("[data-faq-icon]");
+
+      trigger?.addEventListener("click", () => {
+        const isOpen = body.classList.contains("max-h-40");
+
+        // Close all
+        items.forEach((other) => {
+          const b = other.querySelector("[data-faq-body]");
+          const i = other.querySelector("[data-faq-icon]");
+          b?.classList.remove("max-h-40");
+          b?.classList.add("max-h-0");
+          if (i) i.textContent = "+";
+        });
+
+        // Toggle clicked one
+        if (!isOpen) {
+          body.classList.remove("max-h-0");
+          body.classList.add("max-h-40");
+          if (icon) icon.textContent = "×";
+        } else {
+          if (icon) icon.textContent = "+";
+        }
+      });
+    });
+  </script>
+</section>

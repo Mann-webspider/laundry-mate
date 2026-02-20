@@ -1,0 +1,157 @@
+---
+const menuLinks = ["Home", "About Us", "Service", "Blog", "Pricing"];
+
+const utilityLinks = [
+  "Privacy Policy",
+  "Terms & Conditions",
+  "Coming Soon",
+  "404",
+];
+
+const socials = [
+  { name: "Twitter", href: "#" },
+  { name: "Facebook", href: "#" },
+  { name: "Instagram", href: "#" },
+];
+---
+
+<footer class="bg-white py-12 md:py-16">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+    <div
+      class="rounded-[40px] bg-green-950 px-6 py-10 text-white sm:px-8 md:px-10 lg:px-16 phudu-500"
+    >
+      <!-- Top content -->
+      <div class="flex flex-col gap-10 md:flex-row md:justify-between">
+        <!-- Left newsletter -->
+        <div class="max-w-md">
+          <h3
+            class="phudu-600 text-2xl font-semibold leading-tight md:text-4xl"
+          >
+            Laundry tips and
+            <br />
+            exclusive offers
+            <br />
+            await!
+          </h3>
+
+          <form class="mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              placeholder="Enter email address"
+              class="h-11 flex-1 rounded-full border border-slate-500 bg-transparent px-4 text-sm text-white placeholder:text-slate-300 focus:border-laund-yellow focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="h-11 rounded-full bg-laund-yellow px-6 text-sm font-semibold text-laund-text hover:bg-[#f6c800]"
+            >
+              SUBSCRIBE
+            </button>
+          </form>
+
+          <div class="mt-10 flex items-center gap-3">
+            <div class="h-8 w-10 rounded-md bg-laund-yellow"></div>
+            <span class="font-phudu text-xl font-semibold"> LAUNDREASE </span>
+          </div>
+        </div>
+
+        <!-- Right columns -->
+        <div class="flex flex-1 flex-wrap gap-8 md:flex-nowrap md:justify-end">
+          <!-- Menu -->
+          <div class="min-w-[9rem]">
+            <h4
+              class="text-sm font-semibold uppercase tracking-wide text-slate-100/80"
+            >
+              Menu
+            </h4>
+            <ul class="mt-3 space-y-2 text-sm text-slate-100">
+              {
+                menuLinks.map((item) => (
+                  <li>
+                    <a href="#" class="hover:text-laund-yellow">
+                      {item}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <!-- Utility pages -->
+          <div class="min-w-[9rem]">
+            <h4
+              class="text-sm font-semibold uppercase tracking-wide text-slate-100/80"
+            >
+              Utility Pages
+            </h4>
+            <ul class="mt-3 space-y-2 text-sm text-slate-100">
+              {
+                utilityLinks.map((item) => (
+                  <li>
+                    <a href="#" class="hover:text-laund-yellow">
+                      {item}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="min-w-[11rem]">
+            <h4
+              class="text-sm font-semibold uppercase tracking-wide text-slate-100/80"
+            >
+              Contact us
+            </h4>
+            <ul class="mt-3 space-y-2 text-sm text-slate-100">
+              <li class="flex items-center gap-2">
+                <span>📞</span>
+                <span>+1‑307‑285‑7290</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✉️</span>
+                <span>hello@laundrease.com</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span>📍</span>
+                <span>6391 Elgin St. Celina, Delaware 10299</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="mt-8 h-px bg-slate-600/60"></div>
+
+      <!-- Bottom row -->
+      <div
+        class="mt-6 flex flex-col items-start justify-between gap-4 text-left md:flex-row md:items-center md:text-left"
+      >
+        <p class="text-xs text-slate-200/80">
+          Copyright © 2022 Laundrease. Proudly created by Mann.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          {
+            socials.map((s) => (
+              <a
+                href={s.href}
+                class="flex items-center gap-2 rounded-full bg-slate-900/40 px-4 py-2 text-xs font-medium text-slate-100 hover:bg-slate-800"
+              >
+                <span class="text-base">
+                  {s.name === "Twitter"
+                    ? "🐦"
+                    : s.name === "Facebook"
+                      ? "📘"
+                      : "📸"}
+                </span>
+                <span>{s.name}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
